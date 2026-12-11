@@ -1,0 +1,2 @@
+import {DashboardView} from '@/components/dashboard-view';
+export default async function Page({params,searchParams}:{params:Promise<{section:string}>;searchParams:Promise<Record<string,string|string[]|undefined>>}){const {section}=await params;const input=await searchParams;const query=Object.fromEntries(Object.entries(input).filter((entry):entry is [string,string]=>typeof entry[1]==='string'));return <DashboardView role="ADMIN" section={section} calendarQuery={query}/>;}

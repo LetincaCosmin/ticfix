@@ -1,0 +1,342 @@
+{
+  "localities": [
+    {
+      "id": "alba-iulia-ab",
+      "name": "Alba Iulia",
+      "county": "Alba",
+      "country": "RO"
+    },
+    {
+      "id": "alexandria-tr",
+      "name": "Alexandria",
+      "county": "Teleorman",
+      "country": "RO"
+    },
+    {
+      "id": "arad-ar",
+      "name": "Arad",
+      "county": "Arad",
+      "country": "RO"
+    },
+    {
+      "id": "bacau-bc",
+      "name": "Bacău",
+      "county": "Bacău",
+      "country": "RO"
+    },
+    {
+      "id": "baia-mare-mm",
+      "name": "Baia Mare",
+      "county": "Maramureș",
+      "country": "RO"
+    },
+    {
+      "id": "bistrita-bn",
+      "name": "Bistrița",
+      "county": "Bistrița-Năsăud",
+      "country": "RO"
+    },
+    {
+      "id": "botosani-bt",
+      "name": "Botoșani",
+      "county": "Botoșani",
+      "country": "RO"
+    },
+    {
+      "id": "braila-br",
+      "name": "Brăila",
+      "county": "Brăila",
+      "country": "RO"
+    },
+    {
+      "id": "brasov-bv",
+      "name": "Brașov",
+      "county": "Brașov",
+      "country": "RO"
+    },
+    {
+      "id": "bucuresti-b",
+      "name": "București",
+      "county": "București",
+      "country": "RO"
+    },
+    {
+      "id": "buftea-if",
+      "name": "Buftea",
+      "county": "Ilfov",
+      "country": "RO"
+    },
+    {
+      "id": "buzau-bz",
+      "name": "Buzău",
+      "county": "Buzău",
+      "country": "RO"
+    },
+    {
+      "id": "calarasi-cl",
+      "name": "Călărași",
+      "county": "Călărași",
+      "country": "RO"
+    },
+    {
+      "id": "cluj-napoca-cj",
+      "name": "Cluj-Napoca",
+      "county": "Cluj",
+      "country": "RO"
+    },
+    {
+      "id": "constanta-ct",
+      "name": "Constanța",
+      "county": "Constanța",
+      "country": "RO"
+    },
+    {
+      "id": "craiova-dj",
+      "name": "Craiova",
+      "county": "Dolj",
+      "country": "RO"
+    },
+    {
+      "id": "deva-hd",
+      "name": "Deva",
+      "county": "Hunedoara",
+      "country": "RO"
+    },
+    {
+      "id": "drobeta-turnu-severin-mh",
+      "name": "Drobeta-Turnu Severin",
+      "county": "Mehedinți",
+      "country": "RO"
+    },
+    {
+      "id": "focsani-vn",
+      "name": "Focșani",
+      "county": "Vrancea",
+      "country": "RO"
+    },
+    {
+      "id": "galati-gl",
+      "name": "Galați",
+      "county": "Galați",
+      "country": "RO"
+    },
+    {
+      "id": "giurgiu-gr",
+      "name": "Giurgiu",
+      "county": "Giurgiu",
+      "country": "RO"
+    },
+    {
+      "id": "iasi-is",
+      "name": "Iași",
+      "county": "Iași",
+      "country": "RO"
+    },
+    {
+      "id": "miercurea-ciuc-hr",
+      "name": "Miercurea Ciuc",
+      "county": "Harghita",
+      "country": "RO"
+    },
+    {
+      "id": "oradea-bh",
+      "name": "Oradea",
+      "county": "Bihor",
+      "country": "RO"
+    },
+    {
+      "id": "piatra-neamt-nt",
+      "name": "Piatra Neamț",
+      "county": "Neamț",
+      "country": "RO"
+    },
+    {
+      "id": "pitesti-ag",
+      "name": "Pitești",
+      "county": "Argeș",
+      "country": "RO"
+    },
+    {
+      "id": "ploiesti-ph",
+      "name": "Ploiești",
+      "county": "Prahova",
+      "country": "RO"
+    },
+    {
+      "id": "ramnicu-valcea-vl",
+      "name": "Râmnicu Vâlcea",
+      "county": "Vâlcea",
+      "country": "RO"
+    },
+    {
+      "id": "resita-cs",
+      "name": "Reșița",
+      "county": "Caraș-Severin",
+      "country": "RO"
+    },
+    {
+      "id": "satu-mare-sm",
+      "name": "Satu Mare",
+      "county": "Satu Mare",
+      "country": "RO"
+    },
+    {
+      "id": "sfantu-gheorghe-cv",
+      "name": "Sfântu Gheorghe",
+      "county": "Covasna",
+      "country": "RO"
+    },
+    {
+      "id": "sibiu-sb",
+      "name": "Sibiu",
+      "county": "Sibiu",
+      "country": "RO"
+    },
+    {
+      "id": "slatina-ot",
+      "name": "Slatina",
+      "county": "Olt",
+      "country": "RO"
+    },
+    {
+      "id": "slobozia-il",
+      "name": "Slobozia",
+      "county": "Ialomița",
+      "country": "RO"
+    },
+    {
+      "id": "suceava-sv",
+      "name": "Suceava",
+      "county": "Suceava",
+      "country": "RO"
+    },
+    {
+      "id": "targoviste-db",
+      "name": "Târgoviște",
+      "county": "Dâmbovița",
+      "country": "RO"
+    },
+    {
+      "id": "targu-jiu-gj",
+      "name": "Târgu Jiu",
+      "county": "Gorj",
+      "country": "RO"
+    },
+    {
+      "id": "targu-mures-ms",
+      "name": "Târgu Mureș",
+      "county": "Mureș",
+      "country": "RO"
+    },
+    {
+      "id": "timisoara-tm",
+      "name": "Timișoara",
+      "county": "Timiș",
+      "country": "RO"
+    },
+    {
+      "id": "tulcea-tl",
+      "name": "Tulcea",
+      "county": "Tulcea",
+      "country": "RO"
+    },
+    {
+      "id": "vaslui-vs",
+      "name": "Vaslui",
+      "county": "Vaslui",
+      "country": "RO"
+    },
+    {
+      "id": "zalau-sj",
+      "name": "Zalău",
+      "county": "Sălaj",
+      "country": "RO"
+    }
+  ],
+  "categories": [
+    {
+      "id": "category-hairstyling",
+      "slug": "coafor-hairstyling",
+      "name": "Coafor și hairstyling",
+      "icon": "scissors",
+      "sortOrder": 1
+    },
+    {
+      "id": "category-barber",
+      "slug": "frizerie-barber-shop",
+      "name": "Frizerie și barber shop",
+      "icon": "scissors",
+      "sortOrder": 2
+    },
+    {
+      "id": "category-nails",
+      "slug": "manichiura-pedichiura",
+      "name": "Manichiură și pedichiură",
+      "icon": "sparkles",
+      "sortOrder": 3
+    },
+    {
+      "id": "category-cosmetics",
+      "slug": "cosmetica",
+      "name": "Cosmetică",
+      "icon": "flower",
+      "sortOrder": 4
+    },
+    {
+      "id": "category-brows",
+      "slug": "laminare-stilizare-sprancene",
+      "name": "Laminare și stilizare sprâncene",
+      "icon": "eye",
+      "sortOrder": 5
+    },
+    {
+      "id": "category-lashes",
+      "slug": "extensii-gene",
+      "name": "Extensii gene",
+      "icon": "eye",
+      "sortOrder": 6
+    },
+    {
+      "id": "category-hair-removal",
+      "slug": "epilare-definitiva",
+      "name": "Epilare definitivă",
+      "icon": "zap",
+      "sortOrder": 7
+    },
+    {
+      "id": "category-spa",
+      "slug": "masaj-spa",
+      "name": "Masaj și SPA",
+      "icon": "waves",
+      "sortOrder": 8
+    },
+    {
+      "id": "category-micropigmentation",
+      "slug": "micropigmentare",
+      "name": "Micropigmentare",
+      "icon": "palette",
+      "sortOrder": 9
+    },
+    {
+      "id": "category-makeup",
+      "slug": "machiaj-profesional",
+      "name": "Machiaj profesional",
+      "icon": "palette",
+      "sortOrder": 10
+    },
+    {
+      "id": "category-tattoo",
+      "slug": "tatuaje-piercing",
+      "name": "Tatuaje și piercing",
+      "icon": "gem",
+      "sortOrder": 11
+    },
+    {
+      "id": "category-other-beauty",
+      "slug": "alte-servicii",
+      "name": "Alte servicii",
+      "icon": "flower",
+      "sortOrder": 1000000
+    }
+  ]
+}

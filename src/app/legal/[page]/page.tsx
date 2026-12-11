@@ -1,0 +1,3 @@
+import { notFound } from 'next/navigation';
+const pages:Record<string,string> = { termeni:'Termeni de utilizare', confidentialitate:'Confidențialitate', cookies:'Politica de cookies' };
+export default async function Page({params}:{params:Promise<{page:string}>}) { const {page}=await params;if(!pages[page])notFound();return <main className="container account-page"><h1>{pages[page]}</h1><div className="dashboard-notice">Document nefinalizat — nu este o politică legală destinată lansării în producție.</div><p>Datele contului sunt folosite pentru acces si gestionarea programarilor, impreuna cu preferintele de afisare si localitate. Conținutul final și regulile de prelucrare a datelor trebuie redactate și verificate înainte de lansare.</p></main>; }

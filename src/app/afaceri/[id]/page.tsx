@@ -1,0 +1,11 @@
+import type {Metadata} from 'next';
+import {notFound,permanentRedirect,redirect} from 'next/navigation';
+import {PublicBusiness} from '@/components/public-business';
+import {loadPublicProfile} from '@/server/public-profile';
+import {favoriteIds} from '@/server/favorites';
+import {bookingPath,publicProfilePath} from '@/lib/public-business';
+import {configuredSiteOrigin,profileDescription,publicBusinessStructuredData,safeStructuredJson} from '@/lib/business-seo';
+export const dynamic='force-dynamic';
+type Props={params:Promise<{id:string}>;searchParams:Promise<{location?:string;serviceId?:string;date?:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{const b=await loadPublicProfile((await params).id);if(!b)return {title:'Afacere indisponibilă — TicFix',robots:{index:false,follow:false}};const origin=configuredSiteOrigin(),path=publicProfilePath(b),description=profileDescription(b),title=`${b.name} — ${b.category}${b.locations[0]?' în '+b.locations[0].city:''} | TicFix`;return {title,description,...(origin?{metadataBase:new URL(origin),alternates:{canonical:origin+path}}:{}),openGraph:{title,description,type:'website',locale:'ro_RO',...(origin?{url:origin+path,...(b.image?{images:[{url:new URL(b.image,origin).href,alt:b.name}]}:{})}:{})},robots:{index:true,follow:true}};}
+export default async function Page({params,searchParams}:Props){const {id}=await params,b=await loadPublicProfile(id);if(!b)notFound();const q=await searchParams,branch=q.location?b.locations.find(l=>l.id===q.location):undefined;if(q.location&&!branch)notFound();if(q.serviceId){const location=branch??b.locations.find(l=>l.services.some(s=>s.id===q.serviceId));if(!location||!location.services.some(s=>s.id===q.serviceId))notFound();redirect(bookingPath(location.id,q.serviceId,q.date));}if(id!==b.slug)permanentRedirect(publicProfilePath(b)+(q.location||q.date?'?'+new URLSearchParams({...q.location?{location:q.location}:{},...q.date?{date:q.date}:{}}):''));return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeStructuredJson(publicBusinessStructuredData(b,configuredSiteOrigin()))}}/><PublicBusiness business={b} branch={branch} initialDate={q.date} initialFavorite={(await favoriteIds()).includes(b.id)}/></>;}

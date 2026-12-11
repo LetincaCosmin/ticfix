@@ -1,0 +1,4 @@
+import {providerRepository} from '@/server/provider-runtime';
+import {currentUser,userDestination} from '@/server/session';
+import {providerCalendarData} from '@/server/calendar-runtime';
+export async function GET(){const user=await currentUser();const role=user?.roles.some(r=>r.role==='ADMIN')?'ADMIN':user?.roles.some(r=>r.role==='PROVIDER')?'PROVIDER':'CLIENT';const business=user&&role==='PROVIDER'?await providerRepository.identity(user.id):null;const locations=user&&role==='PROVIDER'?(await providerCalendarData(user.id)).map(l=>({id:l.id,name:l.name,services:l.services})):[];return Response.json({user:user?{name:role==='PROVIDER'?(business?.name??'Cont de furnizor'):(user.firstName||user.name),...(role==='PROVIDER'?{image:business?.logo||user.avatarUrl||null}:{}),destination:userDestination(user),role,locations}:null},{headers:{'Cache-Control':'private, no-store'}});}

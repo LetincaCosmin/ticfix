@@ -1,0 +1,4 @@
+import {z} from 'zod';
+const link=z.string().trim().max(500).refine(v=>{if(!v)return true;try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password;}catch{return false;}},'Introdu un link complet http/https.');
+export const providerProfileInput=z.object({businessId:z.string().min(1).max(100),name:z.string().trim().min(2).max(100),description:z.string().trim().max(3000),categoryId:z.string().min(1),categoryIds:z.array(z.string().min(1)).min(1).max(12),phone:z.string().trim().max(30),publicEmail:z.string().trim().max(254).refine(v=>!v||z.email().safeParse(v).success,'Email invalid.'),website:link,facebook:link,instagram:link,tiktok:link,otherLink:link}).strict();
+export function selectedCategoryLabel(n:number){return n===1?'1 categorie selectată':`${n} categorii selectate`;}

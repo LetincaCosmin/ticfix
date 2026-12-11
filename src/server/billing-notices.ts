@@ -1,0 +1,12 @@
+import type {Prisma} from '@prisma/client';
+import {deliverNotification} from './notification-service';
+export async function financialNotice(tx:Prisma.TransactionClient,invoice:{id:string;customerId:string|null;reference:string;fiscalProfileId:string|null},kind:string,title:string,body:string,key:string){
+ if(!invoice.customerId)return;await deliverNotification(tx,{userId:invoice.customerId,kind:'FINANCE_'+kind,title,body,relatedType:'Invoice',relatedId:invoice.id,eventKey:key,source:'TicFix · Facturare',level:'IMPORTANT'});
+ // Outbound transport remains disabled unless explicitly configured in a later step.
+ const owner=await tx.user.findUniqueOrThrow({where:{id:invoice.customerId}}),profile=invoice.fiscalProfileId?await tx.fiscalProfile.findUnique({where:{id:invoice.fiscalProfileId}}):null;
+ const verified=!profile||profile.useAccountEmail||Boolean(profile.emailVerifiedAt),to=profile&&!profile.useAccountEmail?profile.billingEmail:owner.email;
+ if(to)await tx.transactionalEmail.upsert({where:{eventKey:key},update:{},create:{eventKey:key,userId:owner.id,fiscalProfileId:profile?.id,invoiceId:invoice.id,to,subject:title,html:financialEmail(title,body,invoice.id),status:verified?'HELD':'UNVERIFIED'}});
+}
+const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
+export function financialEmail(title:string,body:string,invoiceId:string){const origin=process.env.TICFIX_APP_URL??'';const link=origin.startsWith('https://')?`${origin}/cont?returnTo=${encodeURIComponent('/business/facturare?tab=facturi&invoiceId='+invoiceId)}`:'';return `<!doctype html><html lang="ro"><meta name="viewport" content="width=device-width"><body style="margin:0;background:#f6f6f8;font-family:Arial,sans-serif;color:#131419"><table role="presentation" style="width:100%;max-width:600px;margin:24px auto;background:#fff;border-radius:16px"><tr><td style="padding:28px"><p style="font-size:26px;font-weight:bold">Tic<span style="color:#f80101">Fix</span></p><h1 style="font-size:22px">${escape(title)}</h1><p style="line-height:1.6;white-space:pre-line">${escape(body)}</p>${link?`<p><a style="display:inline-block;background:#f80101;color:#fff;padding:14px 20px;border-radius:10px;text-decoration:none" href="${escape(link)}">Vezi documentul în cont</a></p>`:''}<p style="color:#666;font-size:12px">Documentele sunt private. Autentifică-te pentru acces.</p><p><strong>Tic. Exact la Fix.</strong></p></td></tr></table></body></html>`;}
+

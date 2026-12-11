@@ -1,0 +1,5 @@
+'use client';
+import {LogOut} from 'lucide-react';
+import {useRouter} from 'next/navigation';
+import {useState} from 'react';
+export function LogoutButton({provider=false,collapsed=false}:{provider?:boolean;collapsed?:boolean}){const router=useRouter();const [busy,setBusy]=useState(false),[error,setError]=useState('');return <><button disabled={busy} className={provider?'provider-logout':'outline'} aria-label="Deconectare" title={!provider||collapsed?'Deconectare':undefined} onClick={async()=>{setBusy(true);try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'logout'})});if(!r.ok)throw Error();router.replace('/login');router.refresh();}catch{setError('Deconectare nereușită. Încearcă din nou.');setBusy(false);}}}><LogOut size={19}/><span className={provider?'provider-nav-label':undefined}>{busy?'Se deconectează…':'Deconectare'}</span>{provider&&<span className="provider-tooltip" role="tooltip">Deconectare</span>}</button>{error&&<p role="alert">{error}</p>}</>;}

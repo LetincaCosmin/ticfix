@@ -1,0 +1,10 @@
+'use client';
+import {Search,LoaderCircle,X,Layers} from 'lucide-react';
+import {CategorySelector} from './category-selector';
+import {LocationSelector} from './location-selector';
+import {DatePicker} from './date-picker';
+import type {BusinessCatalog} from '@/lib/catalog';
+export type ExploreDraft={category:string;city:string;date:string};
+export function ExploreSearch({catalog,value,onChange,onSearch,pending}:{catalog:BusinessCatalog;value:ExploreDraft;onChange:(value:ExploreDraft)=>void;onSearch:()=>void;pending:boolean}){
+ return <form className="explore-search" action="/cautare" method="get" aria-label="Caută afaceri Beauty & Wellness" onSubmit={e=>{e.preventDefault();onSearch();}}><div className="explore-category-field"><span className="explore-field-label"><Layers size={15}/>Categorie</span><CategorySelector options={(catalog.categories??[]).map(c=>({id:c.slug,name:c.name}))} value={value.category} onChange={category=>onChange({...value,category:String(category)})} allowEmpty emptyLabel="Toate categoriile" label="Categoria serviciului"/></div><div className="explore-city-field"><span className="explore-field-label">Localitate</span><LocationSelector options={catalog.localities??[]} value={value.city} onChange={city=>onChange({...value,city})}/></div><div className="explore-date-field"><span className="explore-field-label">Dată <small>opțională</small></span><div className="explore-date-control"><DatePicker value={value.date} onChange={date=>onChange({...value,date})} label="Data căutării, opțională"/>{value.date&&<button type="button" className="icon-button clear-search-date" aria-label="Elimină data" onClick={()=>onChange({...value,date:''})}><X size={15}/></button>}</div></div>{Object.entries(value).map(([name,v])=><input type="hidden" key={name} name={name} value={v}/>)}<button type="submit" className="primary explore-search-submit" disabled={pending||!catalog.localities?.some(l=>l.id===value.city)}>{pending?<LoaderCircle size={19} className="explore-spinner"/>:<Search size={19}/>}<span>{pending?'Se caută...':'Caută'}</span></button></form>;
+}

@@ -1,0 +1,2 @@
+import {Skeleton} from './ui';
+export function DiscoverySkeleton(){return <div className="public-discovery discovery-skeleton" role="status" aria-label="Se încarcă afacerile"><div className="skeleton-search"/><div className="skeleton-categories">{Array.from({length:12},(_,i)=><Skeleton key={i}/>)}</div><div className="skeleton-results">{Array.from({length:4},(_,i)=><Skeleton key={i}/>)}</div><span className="sr-only">Se încarcă afacerile…</span></div>;}

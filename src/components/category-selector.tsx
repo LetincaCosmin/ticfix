@@ -1,0 +1,12 @@
+
+'use client';
+import {selectedCategoryLabel} from '@/lib/provider-profile';
+import {useId,useState,useRef,useEffect} from 'react';
+import {ChevronDown,X} from 'lucide-react';
+import {CategorySingleSelect} from './category-single-select';
+export function CategorySelector({options,value,onChange,name,label='Categorie',multiple=false,providerCount=false,allowEmpty=false,emptyLabel='Alege categoria'}:{options:{id:string;name:string}[];value:string|string[];onChange?:(value:string|string[])=>void;name?:string;label?:string;multiple?:boolean;providerCount?:boolean;allowEmpty?:boolean;emptyLabel?:string}){
+ const [own,setOwn]=useState(()=>Array.isArray(value)?value.filter(v=>options.some(o=>o.id===v)):options.some(o=>o.id===value)?value:''),[open,setOpen]=useState(false),id=useId(),root=useRef<HTMLDivElement>(null),toggle=useRef<HTMLButtonElement>(null);const selected=onChange?value:own,values=Array.isArray(selected)?selected:[selected];
+ useEffect(()=>{if(!open)return;const close=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false);};document.addEventListener('pointerdown',close);return()=>document.removeEventListener('pointerdown',close);},[open]);
+ function choose(v:string){const next=multiple?(values.includes(v)?values.filter(x=>x!==v):[...values,v]):v;setOwn(next);onChange?.(next);}
+ return <div ref={root} className="category-selector" onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);toggle.current?.focus();}}}>{multiple?<><button ref={toggle} type="button" className="category-dropdown-toggle" aria-expanded={open} aria-controls={id} onClick={()=>setOpen(!open)}>{values.length?(providerCount?selectedCategoryLabel(values.length):`${values.length} categorii selectate`):'Alege categoriile'}<ChevronDown size={16}/></button>{open&&<div id={id} className="category-dropdown-options" role="group" aria-label={label}>{options.map(o=><label key={o.id}><input type="checkbox" checked={values.includes(o.id)} onChange={()=>choose(o.id)}/>{o.name}</label>)}</div>}<div className="category-tags">{options.filter(o=>values.includes(o.id)).map(o=><span key={o.id}>{o.name}<button type="button" aria-label={`Elimină ${o.name}`} onClick={()=>choose(o.id)}><X size={13}/></button></span>)}</div></>:<CategorySingleSelect options={options} value={String(selected)} onChange={choose} label={label} emptyLabel={emptyLabel} allowEmpty={allowEmpty}/>}{name&&values.filter(Boolean).map(v=><input key={v} name={name} type="hidden" value={v}/>)}</div>;
+}

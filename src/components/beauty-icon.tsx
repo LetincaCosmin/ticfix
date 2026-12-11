@@ -1,0 +1,4 @@
+import {Scissors,Sparkles,Flower2,Eye,Zap,Waves,Palette,Gem,Brush,EyeClosed,PenTool,Paintbrush,Ellipsis} from 'lucide-react';
+const icons={scissors:Scissors,sparkles:Sparkles,flower:Flower2,eye:Eye,zap:Zap,waves:Waves,palette:Palette,gem:Gem};
+const categoryIcons:Record<string,typeof Scissors>={'coafor-hairstyling':Brush,'frizerie-barber-shop':Scissors,'manichiura-pedichiura':Sparkles,'cosmetica':Flower2,'laminare-stilizare-sprancene':Eye,'extensii-gene':EyeClosed,'epilare-definitiva':Zap,'masaj-spa':Waves,'micropigmentare':PenTool,'machiaj-profesional':Paintbrush,'tatuaje-piercing':Gem,'alte-servicii':Ellipsis};
+export function BeautyIcon({name,size=26,categorySlug}:{name?:string;size?:number;categorySlug?:string}){const Icon=(categorySlug?categoryIcons[categorySlug]:undefined)??icons[name as keyof typeof icons]??Flower2;return <Icon size={size} strokeWidth={1.7}/>;}

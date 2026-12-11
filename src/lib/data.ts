@@ -1,0 +1,13 @@
+// Legacy fixture entry point, retained for the untouched Business/Admin prototypes.
+import type { Business } from './catalog';
+import { DEFAULT_LOCATION_ID } from './locations';
+export type { Business, Category, Service } from './catalog';
+
+export const businesses: Business[] = [
+ {id:'studio-noir',name:'Studio Noir',category:'Beauty & wellness',specialty:'Hair studio · Barber',address:'Str. Libertății 12',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'4,9',reviews:128,image:'photo-1503951914875-452162b0f3f1',badge:'Popular în Reșița',services:[{id:'tuns',name:'Tuns & styling',duration:45,price:85},{id:'barba',name:'Aranjat barbă',duration:30,price:45},{id:'pachet',name:'Tuns & barbă',duration:60,price:120}]},
+ {id:'bloom-beauty',name:'Bloom Beauty Studio',category:'Beauty & wellness',specialty:'Manichiură · Cosmetică',address:'Bd. Republicii 28',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'4,9',reviews:96,image:'photo-1600948836101-f9ffda59d250',badge:'Recomandat',services:[{id:'manichiura',name:'Manichiură semipermanentă',duration:60,price:110},{id:'facial',name:'Tratament facial',duration:75,price:180}]},
+ {id:'autocare',name:'AutoCare Reșița',category:'Auto & moto',specialty:'Service auto · Detailing',address:'Calea Timișoarei 34',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'4,8',reviews:74,image:'photo-1486262715619-67b85e0b08d3',services:[{id:'diagnoza',name:'Diagnoză auto',duration:30,price:100},{id:'detailing',name:'Detailing interior',duration:120,price:300}]},
+ {id:'zen',name:'Zen Wellness',category:'Beauty & wellness',specialty:'Masaj · Relaxare',address:'Str. Făgărașului 6',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'5,0',reviews:53,image:'photo-1544161515-4ab6ce6db874',services:[{id:'masaj',name:'Masaj de relaxare',duration:60,price:150},{id:'terapeutic',name:'Masaj terapeutic',duration:45,price:130}]},
+ {id:'kineto',name:'Kineto Balance',category:'Sănătate',specialty:'Kinetoterapie · Recuperare',address:'Str. Sportului 8',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'4,9',reviews:62,image:'photo-1571019613454-1cb2f99b2d8b',services:[{id:'evaluare',name:'Evaluare funcțională',duration:45,price:140},{id:'kineto',name:'Ședință kinetoterapie',duration:50,price:120}]},
+ {id:'paws',name:'Happy Paws',category:'Animale de companie',specialty:'Grooming · Îngrijire',address:'Str. Lalelelor 3',city:'Reșița',locationId:DEFAULT_LOCATION_ID,rating:'4,8',reviews:41,image:'photo-1516734212186-a967f81ad0d7',services:[{id:'grooming',name:'Tuns & îngrijire câine',duration:90,price:160},{id:'baie',name:'Baie & periaj',duration:45,price:80}]}
+];

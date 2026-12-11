@@ -1,0 +1,14 @@
+[
+  {"id":"category-hairstyling","slug":"coafor-hairstyling","name":"Coafor și hairstyling","icon":"scissors","sortOrder":1},
+  {"id":"category-barber","slug":"frizerie-barber-shop","name":"Frizerie și barber shop","icon":"scissors","sortOrder":2},
+  {"id":"category-nails","slug":"manichiura-pedichiura","name":"Manichiură și pedichiură","icon":"sparkles","sortOrder":3},
+  {"id":"category-cosmetics","slug":"cosmetica","name":"Cosmetică","icon":"flower","sortOrder":4},
+  {"id":"category-brows","slug":"laminare-stilizare-sprancene","name":"Laminare și stilizare sprâncene","icon":"eye","sortOrder":5},
+  {"id":"category-lashes","slug":"extensii-gene","name":"Extensii gene","icon":"eye","sortOrder":6},
+  {"id":"category-hair-removal","slug":"epilare-definitiva","name":"Epilare definitivă","icon":"zap","sortOrder":7},
+  {"id":"category-spa","slug":"masaj-spa","name":"Masaj și SPA","icon":"waves","sortOrder":8},
+  {"id":"category-micropigmentation","slug":"micropigmentare","name":"Micropigmentare","icon":"palette","sortOrder":9},
+  {"id":"category-makeup","slug":"machiaj-profesional","name":"Machiaj profesional","icon":"palette","sortOrder":10},
+  {"id":"category-tattoo","slug":"tatuaje-piercing","name":"Tatuaje și piercing","icon":"gem","sortOrder":11},
+  {"id":"category-other-beauty","slug":"alte-servicii","name":"Alte servicii","icon":"flower","sortOrder":1000000}
+]

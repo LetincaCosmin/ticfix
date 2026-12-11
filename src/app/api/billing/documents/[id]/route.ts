@@ -1,0 +1,7 @@
+import {currentUser} from '@/server/session';
+import {assertSameOrigin} from '@/server/request-security';
+import {documentUrl,generateProforma,attachIssuedInvoice} from '@/server/financial-documents';
+import {DomainError} from '@/server/errors';
+type Context={params:Promise<{id:string}>};
+export async function GET(_request:Request,{params}:Context){try{const user=await currentUser();if(!user)return new Response('Unauthorized',{status:401});return Response.json(await documentUrl(user.id,(await params).id),{headers:{'Cache-Control':'private, no-store'}});}catch{return new Response('Document indisponibil',{status:404});}}
+export async function POST(request:Request,{params}:Context){try{assertSameOrigin(request);const user=await currentUser();if(!user)return new Response('Unauthorized',{status:401});if(!user.roles.some(r=>r.role==='ADMIN'))return new Response('Forbidden',{status:403});if(Number(request.headers.get('content-length'))>5500000)return new Response('Too large',{status:413});const id=(await params).id;const result=request.headers.get('content-type')?.includes('multipart/form-data')?await attachIssuedInvoice(user.id,id,await request.formData()):await generateProforma(user.id,id);return Response.json(result,{headers:{'Cache-Control':'private, no-store'}});}catch(e){return Response.json({error:e instanceof DomainError?e.message:'Documentul nu a putut fi pregătit.'},{status:e instanceof DomainError&&e.code==='FORBIDDEN'?403:400});}}

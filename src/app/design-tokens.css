@@ -1,0 +1,27 @@
+/* TicFix foundations. Existing component variables are aliases, not separate palettes. */
+:root{
+ --tf-background:#f5f5f7;--tf-surface:#fff;--tf-surface-raised:#fafafb;--tf-surface-sunken:#eeeff3;
+ --tf-primary:#ed0033;--tf-primary-hover:#cd002c;--tf-link:#c4002a;--tf-gold:#d4af57;--tf-gold-ink:#806319;
+ --tf-text:#111318;--tf-muted:#646872;--tf-border:#e5e7eb;--tf-control-border:#858996;
+ --tf-success:#216d44;--tf-success-soft:#eaf5ee;--tf-warning:#785c13;--tf-warning-soft:#fbf4df;--tf-danger:#b81732;--tf-danger-soft:#fff0f2;
+ --tf-radius-sm:10px;--tf-radius-control:14px;--tf-radius-card:22px;--tf-radius-modal:24px;
+ --tf-space-1:4px;--tf-space-2:8px;--tf-space-3:12px;--tf-space-4:16px;--tf-space-5:20px;--tf-space-6:24px;--tf-space-8:32px;
+ --tf-shadow:0 10px 28px #17192308,0 1px 3px #17192304;--tf-shadow-raised:0 16px 40px #17192310;
+ --tf-primary-fill:linear-gradient(180deg,#ff1248 0%,#ed0033 45%,#b60026 100%);
+ --tf-secondary-fill:linear-gradient(180deg,#f9f9fc,#eef0f5);
+ --tf-primary-shadow:inset 0 1px 1px #ffffff90,inset 0 -2px 3px #69001455,0 4px 12px #c9003020;
+ --tf-highlight:radial-gradient(ellipse 75% 22% at 50% 0%,#ffffffa0 0%,#ffffff38 30%,#ffffff0c 58%,transparent 85%);
+ --tf-motion:180ms;--tf-ease:cubic-bezier(.2,.7,.2,1);
+ --bg:var(--tf-background);--card:var(--tf-surface);--surface:var(--tf-surface-sunken);--surface-raised:var(--tf-surface-raised);--surface-sunken:var(--tf-surface-sunken);
+ --text:var(--tf-text);--muted:var(--tf-muted);--line:var(--tf-border);--brand:var(--tf-primary);--accent:var(--tf-primary);--gold:var(--tf-gold);--soft:color-mix(in srgb,var(--tf-primary) 6%,var(--tf-surface));--brand-glow:color-mix(in srgb,var(--tf-primary) 16%,transparent);
+ --button-start:#ff1248;--button-middle:var(--tf-primary);--button-end:#b60026;--button-border:#ff4168;--shadow:var(--tf-shadow);
+}
+html[data-theme=dark]{
+ color-scheme:dark;--tf-background:#090b10;--tf-surface:#17181f;--tf-surface-raised:#1d1f28;--tf-surface-sunken:#11131a;
+ --tf-text:#f5f5f7;--tf-muted:#aeb0bc;--tf-border:#ffffff14;--tf-control-border:#636674;--tf-gold-ink:#d4af57;--tf-link:#ff6686;
+ --tf-success:#8ad6aa;--tf-success-soft:#172b23;--tf-warning:#e8c874;--tf-warning-soft:#30291a;--tf-danger:#ff9aab;--tf-danger-soft:#351923;
+ --tf-shadow:0 12px 30px #00000022,inset 0 1px 0 #ffffff03;--tf-shadow-raised:0 18px 40px #0004;
+ --tf-secondary-fill:linear-gradient(180deg,#212530 0%,#151b26 45%,#0c0f16 100%);
+ --bg:var(--tf-background);--card:var(--tf-surface);--surface:var(--tf-surface-sunken);--surface-raised:var(--tf-surface-raised);--surface-sunken:var(--tf-surface-sunken);--text:var(--tf-text);--muted:var(--tf-muted);--line:var(--tf-border);--gold:var(--tf-gold);--shadow:var(--tf-shadow);--soft:color-mix(in srgb,var(--tf-primary) 10%,var(--tf-surface));
+}
+html[data-theme=light]{color-scheme:light}

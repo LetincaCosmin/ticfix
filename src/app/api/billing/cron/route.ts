@@ -1,0 +1,3 @@
+import {timingSafeEqual} from 'node:crypto';
+import {billingJobs} from '@/server/billing-runtime';
+export async function POST(request:Request){const secret=process.env.BILLING_CRON_SECRET;if(!secret||secret.length<32)return new Response('Not configured',{status:503});const supplied=request.headers.get('authorization')??'',expected=`Bearer ${secret}`;if(Buffer.byteLength(supplied)!==Buffer.byteLength(expected)||!timingSafeEqual(Buffer.from(supplied),Buffer.from(expected)))return new Response('Unauthorized',{status:401});try{return Response.json(await billingJobs(),{headers:{'Cache-Control':'no-store'}});}catch{return Response.json({error:'Job incomplet; verifică jurnalul administrativ.'},{status:500});}}

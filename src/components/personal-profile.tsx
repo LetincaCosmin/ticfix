@@ -1,0 +1,11 @@
+'use client';
+import {LogoutButton} from './logout-button';
+import {DataForm} from './mutation-form';
+import {MediaEditor} from './media-editor';
+import {setTheme} from '@/lib/theme';
+type User={name:string;firstName:string;lastName:string;email:string;phone:string;localityId:string|null;avatarUrl:string|null;preferredTheme:string;notifyBookings:boolean;notifyBusiness:boolean;notifyAdmin:boolean};
+export function PersonalProfile({user,localities,settings=false}:{user:User;localities:{id:string;name:string;county:string}[];settings?:boolean}){
+ if(settings)return <><div className="profile-identity"><h2>{user.name}</h2><p>{user.email}</p><span className="status">Cont personal</span><p>Emailul contului este verificat prin autentificare.</p><LogoutButton/></div><DataForm operation="settings" fields={[{name:'preferredTheme',label:'Aspect',value:user.preferredTheme,options:[{id:'dark',name:'Dark Mode'},{id:'light',name:'Light Mode'}]},{name:'notifyBookings',label:'Notificări despre programări',type:'checkbox',value:user.notifyBookings},{name:'notifyBusiness',label:'Notificări despre afaceri',type:'checkbox',value:user.notifyBusiness},{name:'notifyAdmin',label:'Anunțuri administrative informative',type:'checkbox',value:user.notifyAdmin}]} after={form=>{setTheme(form.get('preferredTheme')==='light'?'light':'dark');window.dispatchEvent(new Event('ticfix:notifications'));}}/><p className="muted">Anunțurile administrative importante și urgente sunt păstrate indiferent de preferința pentru anunțuri informative.</p></>;
+ const fallbackFirst=user.firstName||user.name.split(' ')[0],fallbackLast=user.lastName||user.name.split(' ').slice(1).join(' ');
+ return <div className="personal-profile"><div>{!user.avatarUrl&&<div className="profile-initials" aria-label="Inițiale profil">{[fallbackFirst,fallbackLast].map(v=>v[0]??'').join('').toUpperCase()}</div>}<MediaEditor scope="AVATAR" url={user.avatarUrl} label="Fotografie de profil"/></div><div><p className="muted">Email: <strong>{user.email}</strong></p><DataForm operation="profile" fields={[{name:'lastName',label:'Nume',value:fallbackLast},{name:'firstName',label:'Prenume',value:fallbackFirst},{name:'phone',label:'Telefon',value:user.phone,optional:true},{name:'localityId',label:'Oraș și județ',value:user.localityId??'',options:localities,optional:true}]}/></div></div>;
+}

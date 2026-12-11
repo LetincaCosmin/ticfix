@@ -1,0 +1,10 @@
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+import {Share2,Copy,ExternalLink} from 'lucide-react';
+export function ProfileShare({path,name,provider=false,viewPath}:{path:string;name:string;provider?:boolean;viewPath?:string}){
+ const [open,setOpen]=useState(false),[message,setMessage]=useState('');const url=()=>new URL(path,window.location.origin).href;
+ async function copy(){try{const value=url();if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(value);else{const textarea=document.createElement('textarea');textarea.value=value;textarea.style.position='fixed';textarea.style.opacity='0';document.body.append(textarea);textarea.select();const copied=document.execCommand('copy');textarea.remove();if(!copied)throw Error('copy');}setMessage('Linkul profilului a fost copiat.');setOpen(false);}catch{setMessage('Copierea nu este disponibilă. Poți copia adresa din bara browserului.');}}
+ async function share(){if(navigator.share){try{await navigator.share({title:name,url:url()});return;}catch(e){if(e instanceof Error&&e.name==='AbortError')return;}}setOpen(!open);}
+ return <div className="profile-share"><div className="profile-share-buttons">{provider?<><button type="button" className="outline" onClick={copy}><Copy size={16}/>Copiază linkul profilului</button><Link className="outline" href={viewPath??path} target="_blank" rel="noopener noreferrer"><ExternalLink size={16}/>Vezi profilul public</Link></>:<button type="button" className="outline" aria-expanded={open} onClick={share}><Share2 size={17}/>Distribuie</button>}</div>{open&&<div className="share-options"><button type="button" className="text-button" onClick={copy}><Copy size={15}/>Copiază linkul</button><button type="button" className="text-button" onClick={()=>window.open(`https://wa.me/?text=${encodeURIComponent(name+' '+url())}`,'_blank','noopener,noreferrer')}>WhatsApp</button><button type="button" className="text-button" onClick={()=>window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url())}`,'_blank','noopener,noreferrer')}>Facebook</button></div>}<p role="status">{message}</p></div>;
+}

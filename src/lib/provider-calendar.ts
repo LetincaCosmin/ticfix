@@ -1,0 +1,6 @@
+import {locationDate} from './calendar';
+export function shiftDay(date:string,delta:number){return new Date(Date.parse(`${date}T12:00Z`)+delta*86400000).toISOString().slice(0,10);}
+export function weekDays(date:string){const monday=shiftDay(date,-((new Date(`${date}T12:00Z`).getUTCDay()+6)%7));return Array.from({length:7},(_,i)=>shiftDay(monday,i));}
+export function bookingsOnDay<T extends {startsAt:string;timeZone:string}>(items:T[],date:string){return items.filter(b=>locationDate(new Date(b.startsAt),b.timeZone)===date).sort((a,b)=>a.startsAt.localeCompare(b.startsAt));}
+export function minuteOfDay(instant:string,timeZone:string){const p=new Intl.DateTimeFormat('en-GB',{timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(instant));return Number(p.find(x=>x.type==='hour')!.value)*60+Number(p.find(x=>x.type==='minute')!.value);}
+export function timelineLanes(items:{id:string;startsAt:string;endsAt:string}[]){const ends:string[]=[],lanes=new Map<string,number>();for(const b of [...items].sort((a,b)=>a.startsAt.localeCompare(b.startsAt)||a.id.localeCompare(b.id))){let lane=ends.findIndex(end=>end<=b.startsAt);if(lane<0)lane=ends.length;ends[lane]=b.endsAt;lanes.set(b.id,lane);}return {lanes,columns:Math.max(1,ends.length)};}

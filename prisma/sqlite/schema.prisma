@@ -1,0 +1,633 @@
+generator client {
+  provider = "prisma-client-js"
+  output = "../../generated/sqlite"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  CLIENT
+  PROVIDER
+  ADMIN
+}
+
+enum BusinessStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum MembershipRole {
+  OWNER
+  MANAGER
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED_BY_CLIENT
+  CANCELLED_BY_PROVIDER
+  CANCELLED_BY_ADMIN
+  COMPLETED
+  NO_SHOW
+}
+
+enum BookingAction {
+  CREATED
+  RESCHEDULED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum InvoiceStatus {
+  ISSUED
+  AWAITING_PAYMENT
+  PAID
+  OVERDUE
+  CORRECTED
+  DRAFT
+  VOID
+}
+
+model User {
+  emailConfirmedAt DateTime?
+  businessReports BusinessReport[] @relation("ReportAuthor")
+  reviewedReports BusinessReport[] @relation("ReportReviewer")
+  id                String   @id @default(cuid())
+  authId            String?  @unique
+  email             String   @unique
+  name              String
+  phone             String?
+  preferredTheme    String @default("dark")
+  firstName         String @default("")
+  lastName          String @default("")
+  localityId        String?
+  avatarUrl         String?
+  notifyBookings    Boolean @default(true)
+  notifyBusiness    Boolean @default(true)
+  notifyAdmin       Boolean @default(true)
+  isTestIdentity    Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  roles             UserRole[]
+  memberships       BusinessMember[]
+  createdBusinesses Business[] @relation("BusinessCreator")
+  moderatedBusinesses Business[] @relation("BusinessModerator")
+  bookings          Booking[] @relation("BookingClient")
+  createdBookings   Booking[] @relation("BookingCreator")
+  bookingHistory    BookingStatusHistory[]
+  calendarBlocks    CalendarBlock[]
+  favorites         Favorite[]
+  reviews           Review[]
+  notifications     Notification[]
+  invoices          Invoice[]
+  auditLogs         AuditLog[]
+  fiscalProfiles    FiscalProfile[]
+  localSessions     LocalSession[]
+  mediaAssets       MediaAsset[]
+}
+
+model LocalSession {
+  id        String @id @default(cuid())
+  tokenHash String @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model UserRole {
+  userId String
+  role   Role
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([userId, role])
+  @@index([role])
+}
+
+model Locality {
+  id         String @id
+  sirutaCode String? @unique
+  name       String
+  county     String
+  country    String @default("RO")
+  locations  BusinessLocation[]
+  @@index([name, county])
+}
+
+model Category {
+  sortOrder Int @default(0)
+  icon String @default("flower")
+  beautyAllowed Boolean @default(false)
+  assignments BusinessCategory[]
+  id         String  @id @default(cuid())
+  slug       String  @unique
+  name       String
+  active     Boolean @default(true)
+  businesses Business[]
+  services   Service[]
+}
+
+model Business {
+  reports BusinessReport[]
+  categories BusinessCategory[]
+  commercialModel String @default("LEGACY")
+  acceptingBookings Boolean @default(true)
+  administrativelyHidden Boolean @default(false)
+  needsReclassification Boolean @default(false)
+  commercialAcceptedById String?
+  commercialRateId String?
+  fiscalProfileId String?
+  fiscalProfile FiscalProfile? @relation(fields:[fiscalProfileId],references:[id],onDelete:Restrict)
+  commercialAcceptedAt DateTime?
+  commercialTermsVersion String?
+  billingWelcomeLimit Int?
+  billingWelcomeUsed Int @default(0)
+  financiallyRestricted Boolean @default(false)
+  billingEntries BillingEntry[]
+  promotions BillingPromotion[]
+  id            String @id @default(cuid())
+  slug          String @unique
+  name          String
+  description   String @default("")
+  imageUrl      String?
+  logoUrl       String?
+  phone         String @default("")
+  publicEmail   String @default("")
+  website       String @default("")
+  facebook      String @default("")
+  instagram     String @default("")
+  tiktok        String @default("")
+  otherLink     String @default("")
+  categoryId    String
+  status        BusinessStatus @default(PENDING)
+  published     Boolean @default(false)
+  isTestData    Boolean @default(false)
+  createdById   String
+  reviewedById  String?
+  reviewedAt    DateTime?
+  rejectionReason String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  category      Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdBy     User @relation("BusinessCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  reviewedBy    User? @relation("BusinessModerator", fields: [reviewedById], references: [id], onDelete: Restrict)
+  members       BusinessMember[]
+  locations     BusinessLocation[]
+  favorites     Favorite[]
+  reviews       Review[]
+  invoices      Invoice[]
+  photos        BusinessPhoto[]
+  @@index([status, published, categoryId])
+  @@index([createdById])
+}
+
+model BusinessPhoto {
+  sortOrder Int @default(0)
+  locationId String?
+  location BusinessLocation? @relation(fields:[locationId],references:[id],onDelete:Restrict)
+  id String @id @default(cuid())
+  businessId String
+  url String
+  alt String
+  createdAt DateTime @default(now())
+  business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  @@index([businessId])
+}
+
+model BusinessMember {
+  businessId String
+  userId     String
+  role       MembershipRole @default(OWNER)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@id([businessId, userId])
+  @@index([userId])
+}
+
+model BusinessLocation {
+  phone String @default("")
+  publicEmail String @default("")
+  photos BusinessPhoto[]
+  fiscalProfileId String?
+  fiscalProfile FiscalProfile? @relation(fields:[fiscalProfileId],references:[id],onDelete:Restrict)
+  id              String @id @default(cuid())
+  businessId      String
+  localityId      String
+  name            String
+  address         String
+  street          String @default("")
+  streetNumber    String @default("")
+  postalCode      String @default("")
+  addressDetails  String @default("")
+  latitude        Float?
+  longitude       Float?
+  directionsUrl   String @default("")
+  imageUrl        String?
+  timeZone        String @default("Europe/Bucharest")
+  capacity        Int @default(1)
+  calendarVersion Int @default(0)
+  slotStepMinutes Int @default(15)
+  active          Boolean @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  locality        Locality @relation(fields: [localityId], references: [id], onDelete: Restrict)
+  services        Service[]
+  schedules       BusinessSchedule[]
+  blocks          CalendarBlock[]
+  bookings        Booking[]
+  @@index([localityId, active])
+  @@index([businessId])
+}
+
+model Service {
+  id                String @id @default(cuid())
+  locationId        String
+  categoryId        String
+  name              String
+  description       String @default("")
+  durationMinutes   Int
+  bufferBeforeMinutes Int @default(0)
+  bufferAfterMinutes  Int @default(0)
+  priceBani         Int
+  currency          String @default("RON")
+  active            Boolean @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  location          BusinessLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  category          Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  bookings          Booking[]
+  @@unique([id, locationId])
+  @@index([locationId, active, priceBani])
+  @@index([categoryId])
+}
+
+model BusinessSchedule {
+  id           String @id @default(cuid())
+  locationId   String
+  dayOfWeek    Int
+  opensMinute  Int
+  closesMinute Int
+  closed       Boolean @default(false)
+  location     BusinessLocation @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  breaks       ScheduleBreak[]
+  @@unique([locationId, dayOfWeek])
+}
+
+model ScheduleBreak {
+  id           String @id @default(cuid())
+  scheduleId   String
+  startsMinute Int
+  endsMinute   Int
+  label        String @default("Pauză")
+  schedule     BusinessSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  @@index([scheduleId, startsMinute])
+}
+
+model CalendarBlock {
+  id          String @id @default(cuid())
+  locationId  String
+  createdById String
+  startsAt    DateTime
+  endsAt      DateTime
+  reason      String
+  createdAt   DateTime @default(now())
+  location    BusinessLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  createdBy   User @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  @@index([locationId, startsAt, endsAt])
+}
+
+model Booking {
+  welcomeReserved Boolean @default(false)
+  billingEntry BillingEntry?
+  id                  String @id @default(cuid())
+  locationId          String
+  serviceId           String
+  clientId            String?
+  createdById         String
+  clientName          String
+  clientPhone         String?
+  source              String @default("ONLINE")
+  internalNotes       String @default("")
+  startsAt            DateTime
+  endsAt              DateTime
+  occupiedStartsAt    DateTime
+  occupiedEndsAt      DateTime
+  serviceNameSnapshot String
+  durationMinutes     Int
+  bufferBeforeMinutes Int @default(0)
+  bufferAfterMinutes  Int @default(0)
+  priceBani           Int
+  currency            String @default("RON")
+  status              BookingStatus @default(CONFIRMED)
+  idempotencyKey      String?
+  isTestData          Boolean @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  location            BusinessLocation @relation(fields: [locationId], references: [id], onDelete: Restrict)
+  service             Service @relation(fields: [serviceId, locationId], references: [id, locationId], onDelete: Restrict)
+  client              User? @relation("BookingClient", fields: [clientId], references: [id], onDelete: Restrict)
+  createdBy           User @relation("BookingCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  history             BookingStatusHistory[]
+  review              Review?
+  @@unique([createdById, idempotencyKey])
+  @@index([locationId, status, occupiedStartsAt, occupiedEndsAt])
+  @@index([clientId, startsAt])
+}
+
+model BookingStatusHistory {
+  id         String @id @default(cuid())
+  bookingId  String
+  actorId    String
+  fromStatus BookingStatus?
+  toStatus   BookingStatus
+  action     BookingAction
+  reason     String?
+  previousStartsAt DateTime?
+  previousEndsAt   DateTime?
+  createdAt  DateTime @default(now())
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  actor      User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  @@index([bookingId, createdAt])
+}
+
+model Favorite {
+  userId     String
+  businessId String
+  createdAt  DateTime @default(now())
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  @@id([userId, businessId])
+}
+
+model Review {
+  id         String @id @default(cuid())
+  userId     String
+  businessId String
+  bookingId  String @unique
+  rating     Int
+  comment    String
+  published  Boolean @default(false)
+  createdAt  DateTime @default(now())
+  user       User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  @@index([businessId, published])
+}
+
+model Notification {
+  id        String @id @default(cuid())
+  userId    String
+  kind      String
+  title     String
+  body      String
+  readAt    DateTime?
+  archivedAt DateTime?
+  source    String @default("TicFix")
+  level     String @default("INFO")
+  relatedType String?
+  relatedId String?
+  eventKey  String?
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, readAt, createdAt])
+  @@unique([userId,eventKey])
+}
+
+model MediaAsset {
+  id String @id
+  ownerId String
+  businessId String?
+  scope String
+  filename String
+  mimeType String
+  size Int
+  createdAt DateTime @default(now())
+  removedAt DateTime?
+  owner User @relation(fields:[ownerId],references:[id],onDelete:Restrict)
+  @@index([ownerId,scope])
+  @@index([businessId])
+}
+
+model Invoice {
+  fiscalProfileId String?
+  fiscalProfile FiscalProfile? @relation(fields:[fiscalProfileId],references:[id],onDelete:Restrict)
+  periodKey String?
+  documentKind String @default("PROFORMA")
+  subtotalBani Int @default(0)
+  vatBani Int @default(0)
+  vatRateBps Int?
+  issuedAt DateTime?
+  dueAt DateTime?
+  fiscalSnapshot Json?
+  documentPath String?
+  documentSha256 String?
+  payments FinancialPayment[]
+  @@unique([businessId,fiscalProfileId,periodKey])
+  id          String @id @default(cuid())
+  businessId  String
+  customerId  String?
+  reference   String @unique
+  status      InvoiceStatus @default(DRAFT)
+  currency    String @default("RON")
+  totalBani   Int @default(0)
+  isTestData  Boolean @default(false)
+  createdAt   DateTime @default(now())
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Restrict)
+  customer    User? @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  lines       InvoiceLine[]
+  @@index([businessId, createdAt])
+}
+
+model InvoiceLine {
+  billingEntryId String? @unique
+  billingEntry BillingEntry? @relation(fields:[billingEntryId],references:[id],onDelete:Restrict)
+  id            String @id @default(cuid())
+  invoiceId     String
+  description   String
+  quantity      Int @default(1)
+  unitPriceBani Int
+  totalBani     Int
+  invoice       Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  @@index([invoiceId])
+}
+
+model AuditLog {
+  id         String @id @default(cuid())
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  actor      User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+// Server-written signup intent; mutable Supabase user_metadata never grants roles.
+model AuthRegistrationIntent {
+ authId String @id
+ usage String
+ firstName String
+ lastName String
+ phone String?
+ createdAt DateTime @default(now())
+}
+
+model FiscalProfile {
+ validationStatus String @default("UNVERIFIED")
+ validatedAt DateTime?
+ validatedById String?
+ id String @id @default(cuid())
+ ownerId String
+ owner User @relation(fields:[ownerId],references:[id],onDelete:Restrict)
+ legalName String
+ cui String
+ legalForm String
+ address String
+ county String
+ locality String
+ postalCode String @default("")
+ country String @default("RO")
+ tradeRegister String @default("")
+ vatStatus String @default("UNKNOWN")
+ useAccountEmail Boolean @default(true)
+ billingEmail String?
+ emailVerifiedAt DateTime?
+ anafVerifiedAt DateTime?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ businesses Business[]
+ locations BusinessLocation[]
+ entries BillingEntry[]
+ invoices Invoice[]
+ @@index([ownerId])
+ @@unique([ownerId,cui])
+}
+model BillingRate {
+ id String @id @default(cuid())
+ effectiveAt DateTime @unique
+ priceBani Int
+ welcomeCount Int
+ createdById String?
+ createdAt DateTime @default(now())
+ entries BillingEntry[]
+}
+model BillingSettings {
+ id String @id @default("main")
+ automaticPreparationEnabled Boolean @default(false)
+ restrictionsEnabled Boolean @default(false)
+ fiscalConfigured Boolean @default(false)
+ issuer Json?
+ vatRateBps Int?
+ termsVersion String @default("TICFIX-COMMERCIAL-1")
+ jobActorId String?
+ approvedAt DateTime?
+ updatedAt DateTime @updatedAt
+}
+model BillingEntry {
+ id String @id @default(cuid())
+ bookingId String @unique
+ booking Booking @relation(fields:[bookingId],references:[id],onDelete:Restrict)
+ businessId String
+ business Business @relation(fields:[businessId],references:[id],onDelete:Restrict)
+ fiscalProfileId String?
+ fiscalProfile FiscalProfile? @relation(fields:[fiscalProfileId],references:[id],onDelete:Restrict)
+ rateId String?
+ rate BillingRate? @relation(fields:[rateId],references:[id],onDelete:Restrict)
+ state String
+ reason String
+ periodKey String
+ occurredAt DateTime
+ priceBani Int @default(0)
+ amountBani Int @default(0)
+ welcomeUsed Boolean @default(false)
+ promotionId String?
+ historyId String
+ invoiceLine InvoiceLine?
+ createdAt DateTime @default(now())
+ @@index([businessId,periodKey,state])
+}
+model BillingPromotion {
+ id String @id @default(cuid())
+ businessId String
+ business Business @relation(fields:[businessId],references:[id],onDelete:Restrict)
+ name String
+ quantity Int
+ used Int @default(0)
+ effectiveAt DateTime
+ expiresAt DateTime?
+ createdById String
+ createdAt DateTime @default(now())
+ @@index([businessId,effectiveAt])
+}
+model FinancialPayment {
+ id String @id @default(cuid())
+ invoiceId String
+ invoice Invoice @relation(fields:[invoiceId],references:[id],onDelete:Restrict)
+ amountBani Int
+ receivedAt DateTime
+ evidence String
+ confirmedById String
+ idempotencyKey String @unique
+ createdAt DateTime @default(now())
+ @@index([invoiceId])
+}
+model BillingJobRun {
+ id String @id @default(cuid())
+ eventKey String @unique
+ kind String
+ result Json?
+ createdAt DateTime @default(now())
+}
+model TransactionalEmail {
+ id String @id @default(cuid())
+ eventKey String @unique
+ userId String
+ fiscalProfileId String?
+ invoiceId String?
+ to String
+ subject String
+ html String
+ status String @default("QUEUED")
+ attempts Int @default(0)
+ providerId String?
+ nextAttemptAt DateTime?
+ sentAt DateTime?
+ lastError String?
+ createdAt DateTime @default(now())
+ @@index([status,nextAttemptAt])
+}
+
+model BusinessCategory {
+ businessId String
+ categoryId String
+ business Business @relation(fields:[businessId],references:[id],onDelete:Cascade)
+ category Category @relation(fields:[categoryId],references:[id],onDelete:Restrict)
+ @@id([businessId,categoryId])
+ @@index([categoryId])
+}
+
+model BusinessReport {
+ id String @id @default(cuid())
+ businessId String
+ reporterId String
+ reason String
+ status String @default("OPEN")
+ resolution String?
+ reviewedById String?
+ createdAt DateTime @default(now())
+ resolvedAt DateTime?
+ business Business @relation(fields:[businessId],references:[id],onDelete:Restrict)
+ reporter User @relation("ReportAuthor",fields:[reporterId],references:[id],onDelete:Restrict)
+ reviewer User? @relation("ReportReviewer",fields:[reviewedById],references:[id],onDelete:Restrict)
+ @@index([businessId,status])
+ @@index([reporterId,createdAt])
+}

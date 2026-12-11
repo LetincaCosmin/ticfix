@@ -1,0 +1,2 @@
+import {AuthForm} from '@/components/auth-form';
+export default async function Login({searchParams}:{searchParams:Promise<{error?:string;message?:string}>}){const query=await searchParams;return <main className="container auth-page"><AuthForm mode="login" initialMessage={query.error?'Linkul de autentificare este invalid sau a expirat. Solicită un link nou.':query.message==='password-updated'?'Parola a fost actualizată. Autentifică-te cu parola nouă.':''}/></main>;}

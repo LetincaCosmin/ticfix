@@ -1,0 +1,7 @@
+import {notifications} from '@/server/notification-runtime';
+import {currentUser} from '@/server/session';
+import {assertSameOrigin} from '@/server/request-security';
+import {DomainError} from '@/server/errors';
+import {bookings} from '@/server/booking-runtime';
+export async function GET(request:Request){const user=await currentUser();if(!user)return Response.json({items:[],unread:0,authenticated:false});await bookings.remindUpcoming(user.id);const archived=new URL(request.url).searchParams.get('archived')==='1';return Response.json({items:await notifications.list(user.id,archived),unread:await notifications.unread(user.id),authenticated:true},{headers:{'Cache-Control':'no-store'}});}
+export async function POST(request:Request){try{assertSameOrigin(request);const user=await currentUser();if(!user)return new Response('Unauthorized',{status:401});const {operation,...data}=await request.json();const result=operation==='send'?await notifications.send(user.id,data):operation==='archive'?await notifications.archive(user.id,data):operation==='read'&&Object.keys(data).length===1&&typeof data.notificationId==='string'?await notifications.open(user.id,data.notificationId):null;if(!result)throw new DomainError('INVALID_STATE','Operațiune invalidă.');return Response.json(result,{headers:{'Cache-Control':'no-store'}});}catch(e){return Response.json({error:e instanceof DomainError?e.message:'Date invalide.'},{status:e instanceof DomainError&&e.code==='FORBIDDEN'?403:e instanceof DomainError&&e.code==='NOT_FOUND'?404:400});}}

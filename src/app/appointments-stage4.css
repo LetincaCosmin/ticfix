@@ -1,0 +1,89 @@
+/* Stage 4: appointments only; public homepage, profile and navigation stay intact. */
+.appointments-workspace{min-width:0}
+.dashboard-shell .appointments-workspace .provider-calendar-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start;gap:20px}
+.appointments-workspace .calendar-pane,.appointments-workspace .agenda-pane{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 24px #0000000c;min-width:0}
+.appointments-workspace .calendar-toolbar{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.appointments-workspace .calendar-toolbar>.new-booking-button{margin-left:auto}
+.appointments-workspace .calendar-period{margin-bottom:16px}
+.dashboard-shell .appointments-workspace .provider-month{padding:0;background:transparent;border:0}
+.dashboard-shell .appointments-workspace .provider-day{min-height:84px;border-radius:12px;padding:8px 4px;gap:4px;background:var(--surface);border:1px solid transparent}
+.appointments-workspace .provider-day.today{border-color:var(--gold)}
+.appointments-workspace .provider-day.chosen{background:#ed0033;color:#fff;border-color:#ff4168;box-shadow:0 3px 12px #ed003322}
+.appointments-workspace .provider-day.nonworking:not(.chosen){background:var(--bg);color:var(--muted)}
+.appointments-workspace .provider-day.has-block:not(.chosen){background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.appointments-workspace .provider-day small{font-size:10px}
+.appointments-workspace .provider-day span{font-size:10px}
+.appointments-workspace .agenda-pane h2{margin:0 0 16px;font-size:16px}
+.appointment-agenda .booking-record{padding:0!important;overflow:hidden;border-radius:14px;background:var(--surface)}
+.appointment-agenda-item{width:100%;display:flex;gap:14px;align-items:start;padding:15px;text-align:left;background:transparent;color:var(--text);border:0;cursor:pointer}
+.appointment-agenda-item:hover{background:var(--surface-raised)}
+.appointment-agenda-time{font-size:15px;font-weight:700;flex-shrink:0;display:grid;gap:5px}
+.appointment-agenda-time small{font-weight:400;color:var(--muted);font-size:12px}
+.appointment-agenda-description{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.appointment-agenda-description small{color:var(--muted);font-size:11px}
+.appointment-agenda-description .status{width:fit-content;font-size:10px;padding:4px 7px}
+.appointment-empty{padding:24px 12px;text-align:center;color:var(--muted);background:var(--surface);border-radius:16px;margin:12px 0}
+.appointment-empty svg{margin:0 auto;color:var(--gold)}
+.appointments-workspace .timeline-grid{min-width:0}
+.appointments-workspace .timeline-scroll{max-height:620px;overflow:auto;border-radius:14px}
+.appointments-workspace .timeline-free-slot{position:absolute;left:2px;right:2px;padding:0;border:0;border-bottom:1px solid #ffffff0b;background:transparent;z-index:3;cursor:pointer;border-radius:3px}
+.appointments-workspace .timeline-free-slot:hover,.appointments-workspace .timeline-free-slot:focus-visible{background:#ed003335;outline:1px solid #ed0033}
+.appointments-workspace .timeline-lane:has(.timeline-booking) .timeline-free-slot{left:auto;width:24px;right:0;z-index:60;background:#ed003318}
+.appointments-workspace .timeline-lane:has(.timeline-booking) .timeline-free-slot:hover:after{content:'+';color:var(--text);font-size:12px;position:absolute;inset:0}
+.appointments-workspace .timeline-break,.appointments-workspace .timeline-block{z-index:4;pointer-events:none}
+.appointments-workspace .timeline-booking{border-radius:7px;overflow:hidden}
+.appointment-saved{flex-basis:100%;font-size:13px;color:var(--text);padding:10px;background:var(--surface);border-radius:10px}
+.appointments-workspace .new-booking-button,.appointment-flow .primary,.appointment-drawer .primary,.appointment-details .primary,.appointment-success .primary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--tf-primary-fill);border:1px solid #ff4168;box-shadow:inset 0 1px 1px #ffffff90,0 4px 14px #c9003020;color:#fff;border-radius:14px;min-height:44px;font-weight:650}
+.appointment-drawer,.appointment-details{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:24px;max-width:calc(100vw - 24px);width:560px;max-height:calc(100dvh - 24px);box-shadow:0 24px 100px #0008;overflow:auto}
+.appointment-drawer::backdrop,.appointment-details::backdrop{background:#070910a8;backdrop-filter:blur(5px)}
+.appointment-drawer .manual-drawer-content{padding:0;min-width:0}
+.appointment-drawer .manual-drawer-heading,.appointment-details .manual-drawer-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.appointment-drawer .manual-drawer-heading h2{margin:4px 0}
+.appointment-manual-form{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.appointment-manual-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.appointment-manual-form h3{margin:6px 0 0;font-size:15px}
+.appointment-manual-form .monthly-calendar{width:100%;max-width:none}
+.appointment-service-meta{color:var(--muted);margin:0;font-size:13px}
+.appointment-manual-form .appointment-save{position:static;min-height:46px;margin-top:8px}
+.appointment-slot-group h4{font-size:12px;color:var(--muted);margin:12px 0 8px}
+.appointment-slots .slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.appointment-slots .slot-grid button{width:100%;min-height:42px;padding:8px 5px;font-size:12px;border-radius:12px}
+.appointment-slots .outline{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.appointment-slots .outline:hover{border-color:#ed0033;background:color-mix(in srgb,#ed0033 7%,var(--surface))}
+.site-shell .appointments-workspace .new-booking-button,.site-shell .appointment-flow .primary,.site-shell .appointment-drawer .primary,.site-shell .appointment-details .primary,.site-shell .appointment-success .primary,
+html[data-theme=dark] .site-shell .appointments-workspace .new-booking-button,html[data-theme=dark] .site-shell .appointment-flow .primary,html[data-theme=dark] .site-shell .appointment-drawer .primary,html[data-theme=dark] .site-shell .appointment-details .primary,html[data-theme=dark] .site-shell .appointment-success .primary{background:var(--tf-primary-fill);border-color:#ff4168;box-shadow:inset 0 1px 1px #ffffff90,0 4px 14px #c9003020}
+.provider-day-count-label{font-style:normal}
+@media(max-width:599px){.appointments-workspace .provider-day span{font-size:10px}.appointments-workspace .provider-day span:before{content:none}.appointments-workspace .provider-day-count-label{display:none}}
+.appointment-details .booking-actions{display:grid;gap:12px;margin-top:18px}
+.appointment-details h3{margin:12px 0}
+.appointment-details p{font-size:13px;line-height:1.6}
+.appointment-details label{display:grid;gap:7px;font-size:13px}
+.appointment-page{padding-top:22px;padding-bottom:38px;min-width:0}
+.appointment-page h1{font-size:28px;margin:18px 0}
+.appointment-locations{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.appointment-steps{display:flex;gap:12px;margin:0 0 22px}
+.appointment-steps button{display:flex;align-items:center;gap:9px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
+.appointment-steps b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-raised)}
+.appointment-steps [aria-current=step]{color:var(--text);font-weight:700}
+.appointment-steps [aria-current=step] b{background:#ed0033;color:#fff}
+.appointment-flow .booking-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:24px;align-items:start}
+.appointment-step-panel,.appointment-flow .booking-summary{padding:24px;border-radius:22px;background:var(--card);border:1px solid var(--line);min-width:0}
+.appointment-flow .booking-summary{position:sticky;top:calc(var(--site-header-height,68px) + 16px)}
+.appointment-step-panel h2{margin:6px 0 20px;font-size:23px}
+.appointment-step-panel .monthly-calendar{max-width:440px;margin:0 0 22px}
+.appointment-step-panel .service{border-radius:14px}
+.appointment-step-panel p{line-height:1.7}
+.appointment-flow-actions{display:flex;gap:10px;margin-top:20px}
+.appointment-flow-actions>.primary{flex:1}
+.appointment-flow .booking-summary .muted{font-size:12px;line-height:1.6}
+.appointment-success{max-width:700px;padding:32px;border:1px solid var(--line);border-radius:24px;background:var(--card);margin:0 auto}
+.appointment-success-icon{display:inline-flex;padding:15px;border-radius:50%;background:#ed003315;color:#ed0033;margin-bottom:12px}
+.appointment-success dl{margin:24px 0;display:grid;gap:14px}
+.appointment-success dl>div{display:flex;justify-content:space-between;gap:20px;font-size:14px}
+.appointment-success dd{margin:0;text-align:right;font-weight:600}
+.appointment-success-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+@media(max-width:1100px){.dashboard-shell .appointments-workspace .provider-calendar-layout{grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);gap:14px}.appointments-workspace .calendar-pane,.appointments-workspace .agenda-pane{padding:14px}.dashboard-shell .appointments-workspace .provider-day{min-height:72px}.appointments-workspace .provider-day span{font-size:9px}}
+@media(max-width:900px){.dashboard-shell .appointments-workspace .provider-calendar-layout{grid-template-columns:minmax(0,1fr)}.appointment-flow .booking-layout{grid-template-columns:minmax(0,1fr)}.appointment-flow .booking-summary{position:sticky;top:auto;bottom:0;z-index:5;box-shadow:0 -8px 24px #0002}.appointment-flow .booking-summary>p,.appointment-flow .booking-summary>.eyebrow,.appointment-flow .booking-summary>h2,.appointment-flow .booking-summary>.summary-row:not(.total){display:none}.appointment-flow .booking-summary>p.booking-error{display:block}.appointment-flow .booking-summary{padding:14px 18px}.appointment-flow-actions{margin-top:10px}}
+@media(max-width:599px){.dashboard-shell .appointments-workspace .provider-day{min-height:60px}.appointments-workspace .provider-day span{font-size:0}.appointments-workspace .provider-day span:before{content:'•';font-size:14px}.appointments-workspace .provider-day small{font-size:8px}.appointments-workspace .calendar-toolbar>.new-booking-button{width:100%;margin-left:0}.appointment-drawer,.appointment-details{padding:18px;border-radius:20px;width:calc(100vw - 16px);max-width:calc(100vw - 16px)}.appointment-steps{gap:4px;justify-content:space-between}.appointment-steps button{font-size:11px;gap:5px;padding:4px}.appointment-steps b{width:25px;height:25px}.appointment-step-panel{padding:18px}.appointment-success{padding:22px}.appointment-success dl>div{flex-direction:column;gap:5px}.appointment-success dd{text-align:left}.appointments-workspace .timeline-scroll{max-height:560px}}
+@media(prefers-reduced-motion:reduce){.appointment-flow *,.appointments-workspace *,.appointment-drawer *{scroll-behavior:auto!important;transition:none!important}}
+@media(max-width:800px){.appointment-flow .booking-summary{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.appointment-flow .booking-summary .summary-row.total{padding:0;margin:0}.appointment-flow .booking-summary .appointment-flow-actions{margin-top:8px}.appointments-workspace .provider-day span{font-size:10px}.appointments-workspace .provider-day span:before{content:none}.appointments-workspace .provider-day-count-label{display:none}}

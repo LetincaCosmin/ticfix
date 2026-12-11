@@ -1,0 +1,7 @@
+import Link from 'next/link';
+import {ArrowUpRight,ChevronDown,type LucideIcon} from 'lucide-react';
+export type PublicFeature={title:string;description:string;Icon:LucideIcon};
+export function PublicFeatures({items}:{items:PublicFeature[]}){return <div className="public-feature-grid">{items.map(({title,description,Icon})=><article className="public-feature" key={title}><span className="feature-icon"><Icon size={24} strokeWidth={1.7}/></span><h3>{title}</h3><p>{description}</p></article>)}</div>;}
+export function PublicSteps({items}:{items:PublicFeature[]}){return <ol className="public-steps">{items.map(({title,description,Icon},i)=><li key={title}><span className="step-number">0{i+1}</span><Icon size={25}/><h3>{title}</h3><p>{description}</p></li>)}</ol>;}
+export function PublicFaq({items}:{items:{question:string;answer:string}[]}){return <div className="public-faq">{items.map(({question,answer})=><details key={question}><summary>{question}<ChevronDown size={18}/></summary><p>{answer}</p></details>)}</div>;}
+export function PublicCta({title,description,provider=false}:{title:string;description:string;provider?:boolean}){return <section className="public-final-cta"><div><h2>{title}</h2><p>{description}</p></div><div className="public-actions"><Link className="primary" href={provider?'/register?usage=provider':'/cautare'}>{provider?'Înregistrează-ți afacerea':'Descoperă serviciile'}<ArrowUpRight size={18}/></Link>{!provider&&<Link className="outline" href="/pentru-afaceri">Înregistrează-ți afacerea</Link>}</div></section>;}

@@ -1,0 +1,8 @@
+import {currentUser} from '@/server/session';
+import {assertSameOrigin} from '@/server/request-security';
+import {billing,requestFinancialEmail,dispatchBillingEmails} from '@/server/billing-runtime';
+import {DomainError} from '@/server/errors';
+export async function POST(request:Request){try{assertSameOrigin(request);const user=await currentUser();if(!user)return new Response('Unauthorized',{status:401});const {operation,...input}=await request.json();let result;
+ switch(operation){case 'validate-fiscal':result=await billing.validateFiscal(user.id,input);break;case 'fiscal-profile':result=await billing.saveFiscal(user.id,input);break;case 'assign-profile':result=await billing.assignFiscal(user.id,input);break;case 'submit-business':result=await billing.submitBusiness(user.id,input);break;case 'email-dispatch':result=await dispatchBillingEmails(user.id);break;case 'verify-email':result=await requestFinancialEmail(user.id,String(input.profileId));break;case 'review':result=await billing.review(user.id,input);break;case 'rate':result=await billing.addRate(user.id,input);break;case 'settings':result=await billing.settings(user.id,input);break;case 'promotion':result=await billing.promotion(user.id,input);break;case 'payment':result=await billing.payment(user.id,input);break;case 'prepare':result=await billing.preparePeriod(user.id,String(input.period));break;default:throw new DomainError('INVALID_STATE','Operațiune necunoscută.');}
+ return Response.json(result,{headers:{'Cache-Control':'private, no-store'}});
+ }catch(e){return Response.json({error:e instanceof DomainError?e.message:'Date invalide. Verifică informațiile introduse.'},{status:e instanceof DomainError&&e.code==='FORBIDDEN'?403:400});}}

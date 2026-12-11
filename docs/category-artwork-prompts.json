@@ -1,0 +1,78 @@
+{
+  "transparent_background": true,
+  "finalFormat": "WebP 320×320, quality 88, alpha preserved",
+  "assets": [
+    {
+      "id": "hair",
+      "file": "public/categories/hair.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: professional hairdressing scissors with open blades and a comb. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "barber",
+      "file": "public/categories/barber.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: professional cordless barber hair clipper. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "nails",
+      "file": "public/categories/nails.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: crimson nail polish bottle with a manicure cuticle tool. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "skincare",
+      "file": "public/categories/skincare.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: luxury cosmetic cream jar and a serum bottle. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "brows",
+      "file": "public/categories/brows.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: precision eyebrow tweezers and a spoolie brush. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "lashes",
+      "file": "public/categories/lashes.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: a delicate pair of eyelash extensions and precision tweezers. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "laser",
+      "file": "public/categories/laser.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: professional handheld IPL laser hair removal device. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "spa",
+      "file": "public/categories/spa.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: three smooth dark massage stones and a folded white towel. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "pigmentation",
+      "file": "public/categories/pigmentation.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: professional micropigmentation pen with a sterile needle cartridge. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "makeup",
+      "file": "public/categories/makeup.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: two professional makeup brushes and a small cosmetic palette. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "tattoo",
+      "file": "public/categories/tattoo.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: professional rotary tattoo pen and a small gold piercing ring. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    },
+    {
+      "id": "other",
+      "file": "public/categories/other.webp",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: a single static category illustration for TicFix Beauty & Wellness website. Subject: an elegant cosmetic dropper bottle and a small botanical leaf. Premium realistic Soft 3D product render, centered compact composition, three-quarter view from slightly above. Consistent studio soft key light from upper left, subtle natural contact shadow, clean detailed silhouettes. Materials: satin graphite, brushed silver, white ceramic, small vivid crimson #ED0033 and warm gold #D4AF57 accents, no other dominant colors. Isolated objects only on genuine transparent alpha background, no platform, no frame, no backdrop, no scene, no text, no letters, no watermark. Entire objects visible with generous safe margins, designed to remain recognizable at 80 pixels. Square image."
+    }
+  ]
+}

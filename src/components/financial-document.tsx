@@ -1,0 +1,4 @@
+'use client';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+export function FinancialDocument({id,generate=false}:{id:string;generate?:boolean}){const [busy,setBusy]=useState(false),[error,setError]=useState(''),router=useRouter();return <><button className="outline" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{const r=await fetch(`/api/billing/documents/${id}`,{method:generate?'POST':'GET',headers:generate?{'Content-Type':'application/json'}:undefined,...(generate?{body:JSON.stringify({operation:'proforma'})}:{})});const d=await r.json();if(!r.ok)throw Error(d.error??'Document indisponibil.');if(d.url)window.location.assign(d.url);router.refresh();}catch(e){setError(e instanceof Error?e.message:'Document indisponibil.');}finally{setBusy(false);}}}>{busy?'Se pregătește…':generate?'Generează PDF proformă':'Descarcă PDF'}</button>{error&&<p role="alert">{error}</p>}</>;}

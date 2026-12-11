@@ -1,0 +1,17 @@
+'use client';
+import {Button,Feedback} from './ui';
+import {CategorySelector} from './category-selector';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {LocationSelector} from './location-selector';
+export type Field={name:string;label:string;type?:'text'|'number'|'checkbox'|'textarea'|'hidden';value?:string|number|boolean|string[];options?:{id:string;name:string;county?:string}[];min?:number;max?:number;optional?:boolean};
+export async function workspaceCommand(operation:string,input:object){const r=await fetch('/api/workspace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({operation,...input})});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}
+function CityFormField({field}:{field:Field}){
+ const [value,setValue]=useState(String(field.value??''));
+ return <LocationSelector name={field.name} value={value} onChange={setValue} options={(field.options??[]).map(o=>({id:o.id,name:o.name,county:o.county??'',countryCode:'RO' as const}))}/>;
+}
+export function DataForm({operation,fields,label='Salvează',after}:{operation:string;fields:Field[];label?:string;after?:(form:FormData)=>void}){
+ const router=useRouter();const [message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ async function save(form:FormData){setBusy(true);try{const input=Object.fromEntries(fields.map(f=>[f.name,f.name==='categoryIds'?form.getAll(f.name).map(String):f.type==='checkbox'?form.get(f.name)==='on':f.type==='number'?(f.optional&&!String(form.get(f.name)??'').trim()?null:f.name==='priceBani'?Math.round(Number(form.get(f.name))*100):Number(form.get(f.name))):String(form.get(f.name)??'')]));const result=await workspaceCommand(operation,input);setMessage(result.warning??'Modificările au fost salvate.');after?.(form);router.refresh();}catch(e){setMessage(e instanceof Error?e.message:'Operațiunea nu a reușit.');}finally{setBusy(false);}}
+ return <form action={save} className="workspace-form">{fields.map(f=>f.type==='hidden'?<span hidden key={f.name}>{(Array.isArray(f.value)?f.value:[String(f.value??'')]).map((v,i)=><input key={i} type="hidden" name={f.name} value={v}/>)}</span>:f.name==='categoryIds'?<fieldset className="workspace-form-field" key={f.name}><legend>{f.label}</legend><CategorySelector name={f.name} label={f.label} options={f.options??[]} value={Array.isArray(f.value)?f.value:[]} multiple/></fieldset>:<label key={f.name}>{f.label}{f.name==='localityId'&&f.options?<CityFormField field={f}/>:f.options&&['categoryId','categoryIds'].includes(f.name)?<CategorySelector name={f.name} label={f.label} options={f.options} value={Array.isArray(f.value)?f.value:String(f.value??'')} multiple={f.name==='categoryIds'}/>:f.options?<select name={f.name} defaultValue={String(f.value??'')} required={!f.optional}><option value="">Alege</option>{f.options.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select>:f.type==='textarea'?<textarea name={f.name} defaultValue={String(f.value??'')} maxLength={3000}/>:f.type==='checkbox'?<input type="checkbox" name={f.name} defaultChecked={Boolean(f.value)}/>:<input name={f.name} type={f.type??'text'} step={f.name==='priceBani'?'0.01':f.name==='latitude'||f.name==='longitude'?'any':undefined} defaultValue={String(f.value??'')} min={f.min} max={f.max} maxLength={f.type==='number'?undefined:250} required={!f.optional}/>}</label>)}<Button type="submit" loading={busy}>{busy?'Se salvează…':label}</Button><Feedback>{message}</Feedback></form>;
+}

@@ -1,0 +1,3 @@
+CREATE TABLE "BusinessReport"(id TEXT PRIMARY KEY NOT NULL,"businessId" TEXT NOT NULL,"reporterId" TEXT NOT NULL,reason TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'OPEN',resolution TEXT,"reviewedById" TEXT,"createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,"resolvedAt" DATETIME,FOREIGN KEY("businessId") REFERENCES "Business"(id) ON DELETE RESTRICT,FOREIGN KEY("reporterId") REFERENCES "User"(id) ON DELETE RESTRICT,FOREIGN KEY("reviewedById") REFERENCES "User"(id) ON DELETE RESTRICT);
+CREATE INDEX "BusinessReport_businessId_status_idx" ON "BusinessReport"("businessId",status);
+CREATE INDEX "BusinessReport_reporterId_createdAt_idx" ON "BusinessReport"("reporterId","createdAt");

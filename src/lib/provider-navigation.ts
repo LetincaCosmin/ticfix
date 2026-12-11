@@ -1,0 +1,3 @@
+export type ProviderIdentity={name:string;logo:string|null;profilePath:string;published:boolean};
+export const providerSections=[{href:'/business',label:'Panou de control',icon:'dashboard'},{href:'/business/afaceri',label:'Afacerea mea',icon:'business'},{href:'/business/calendar-programari',label:'Programări',icon:'calendar'},{href:'/business/facturare',label:'Facturare și plăți',icon:'billing'},{href:'profile',label:'Profilul public',icon:'public'},{href:'/business/setari',label:'Setări',icon:'settings'}] as const;
+export function providerActive(path:string,href:string){return path===href||(href==='/business/afaceri'&&['locatii','servicii','program','blocari','galerie'].some(s=>path==='/business/'+s));}
