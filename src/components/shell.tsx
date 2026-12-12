@@ -11,7 +11,9 @@ import {homepageLinks} from '@/lib/homepage-navigation';
 import {PublicAccountMenu} from './public-account-menu';
 import {accountLinks} from '@/lib/public-account-navigation';
 import { Logo } from './logo';
-import { getTheme, subscribeTheme, toggleTheme } from '@/lib/theme';
+import { getTheme, subscribeTheme } from '@/lib/theme';
+import {toggleThemeTransition} from '@/lib/theme-transition';
+import {PublicMotion} from './public-motion';
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -43,13 +45,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
         {links.map(({id,label,href,Icon})=><Link key={id} href={href} className={active===id?'nav-active':''} aria-current={active===id?'location':undefined} onClick={e=>{if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey&&e.button===0)navigate(id);}}><Icon size={17}/>{label}</Link>)}
       </nav>
       <div className="header-actions">
-        <button type="button" className="icon-button theme-toggle theme-capsule" data-dark={dark} onClick={toggleTheme} aria-pressed={dark} title={dark ? 'Treci la Light Mode' : 'Treci la Dark Mode'} aria-label={dark ? 'Activează tema luminoasă' : 'Activează tema întunecată'}><span className="theme-capsule-thumb" aria-hidden="true"/><span className="theme-day" aria-hidden="true"><Sun size={21}/></span><span className="theme-night" aria-hidden="true"><Moon size={23} fill="currentColor"/></span></button>
+        <button type="button" className="icon-button theme-toggle theme-capsule" data-dark={dark} onClick={event=>toggleThemeTransition(event.currentTarget)} aria-pressed={dark} title={dark ? 'Treci la Light Mode' : 'Treci la Dark Mode'} aria-label={dark ? 'Activează tema luminoasă' : 'Activează tema întunecată'}><span className="theme-capsule-thumb" aria-hidden="true"/><span className="theme-day" aria-hidden="true"><Sun size={21}/></span><span className="theme-night" aria-hidden="true"><Moon size={23} fill="currentColor"/></span></button>
         {(!account||account.role==='CLIENT')&&<Link className="icon-button header-favorites" href={account?'/client/favorite':'/login?returnTo=%2Fclient%2Ffavorite'} aria-label="Favorite" title="Favorite"><Heart size={23}/></Link>}<NotificationBell/>
         <PublicAccountMenu key={pathname} account={account}/>
         <button ref={toggleRef} type="button" aria-controls="main-mobile-menu" className="icon-button mobile-menu-toggle" aria-label={menu ? 'Închide meniul' : 'Deschide meniul'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={23} /> : <Menu size={23} />}</button>
       </div>
     </div>{menu && <nav ref={menuRef} id="main-mobile-menu" className="mobile-menu" aria-label="Meniu mobil">{links.map(({id,label,href,Icon})=><Link key={id} href={href} aria-current={active===id?'location':undefined} className={active===id?'nav-active':''} onClick={()=>navigate(id)}><Icon size={18}/>{label}</Link>)}<Link href="/pentru-afaceri" onClick={()=>setMenu(false)}><Store size={18}/>Pentru afaceri</Link>{(account?accountLinks(account.role):[{href:'/login',label:'Autentificare'},{href:'/register',label:'Creare cont'}]).map(l=><Link key={l.href} href={l.href} onClick={()=>setMenu(false)}><UserRound size={18}/>{l.label}</Link>)}</nav>}</header>
-    {children}
+    <PublicMotion/>{children}
     {!dashboard&&<footer><Logo /><p>Tic. Exact la Fix.</p><small>© {new Date().getFullYear()} TicFix</small><nav className="footer-links" aria-label="Informații"><Link href="/pentru-afaceri">Pentru afaceri</Link><Link href="/contact">Contact</Link><Link href="/legal/termeni">Termeni</Link><Link href="/legal/confidentialitate">Confidențialitate</Link><Link href="/legal/cookies">Cookies</Link></nav></footer>}
     {!dashboard&&<nav className="mobile-nav" aria-label="Navigație mobilă"><Link className={active==='home' ? 'nav-active' : ''} href={homepageLinks.home} onClick={()=>navigate('home')}><House size={22} />Acasă</Link><Link className={active==='services'?'nav-active':''} href="/cautare" onClick={()=>setMenu(false)}><Search size={22} />Explorează</Link>{account?.role==='PROVIDER'?<><Link href="/business/calendar-programari"><CalendarDays size={22}/>Programări</Link><Link href="/business/afaceri"><Store size={22}/>Afaceri</Link><Link href="/business"><UserRound size={22}/>Cont</Link></>:account?.role==='ADMIN'?<><Link href="/admin"><LayoutGrid size={22}/>Administrare</Link><Link href="/cont"><UserRound size={22}/>Cont</Link></>:account?<><Link href="/client/programari"><CalendarDays size={22}/>Programări</Link><Link href="/client/favorite"><Heart size={22}/>Favorite</Link><Link href="/client"><UserRound size={22}/>Cont</Link></>:<><Link href="/login"><UserRound size={22}/>Autentificare</Link><Link href="/register"><UserRound size={22}/>Creare cont</Link></>}</nav>}
   </div>;

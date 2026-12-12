@@ -20,6 +20,7 @@ import './button-finishes.css';
 import './appointments-stage4.css';
 import './design-tokens.css';
 import './design-system.css';
+import './motion-experience.css';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 export const metadata: Metadata = {title:'TicFix — Tic. Exact la Fix.',description:'Beauty & Wellness în România. Serviciile de care ai nevoie. La ora potrivită. Descoperă profesioniști din orașul tău.'};
 export const viewport:Viewport={width:'device-width',initialScale:1,viewportFit:'cover'};
